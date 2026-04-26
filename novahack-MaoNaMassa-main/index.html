@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Recicle, ganhe créditos e acesse cursos profissionais. Transforme lixo em futuro." />
+  <title>Ambi Tech — Transforme lixo em futuro</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Cabeçalho / Navegação -->
+  <header class="topbar">
+    <a href="#home" class="brand" data-nav="home">
+      <span class="brand-mark">♻️</span>
+      <span class="brand-name">Ambi<span>Tech</span></span>
+    </a>
+    <nav class="nav" id="mainNav">
+      <button class="nav-link active" data-nav="home">Início</button>
+      <button class="nav-link" data-nav="entrega">Entrega</button>
+      <button class="nav-link" data-nav="ranking">Ranking</button>
+      <button class="nav-link" data-nav="cursos">Cursos</button>
+      <button class="nav-link" data-nav="perfil">Perfil</button>
+    </nav>
+    <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu">☰</button>
+  </header>
+
+  <main id="app">
+    <!-- 1. TELA INICIAL -->
+    <section class="screen active" id="home">
+      <div class="hero">
+        <div class="hero-content">
+          <span class="badge">Sustentabilidade + Educação</span>
+          <h1>Transforme <span class="grad">lixo em futuro</span></h1>
+          <p class="lead">
+            Recicle na sua escola, ganhe créditos no app e troque por cursos
+            profissionais de grandes plataformas parceiras.
+          </p>
+
+          <div class="impact-grid">
+            <div class="impact-card">
+              <strong id="kgCount">+1.240</strong>
+              <span>kg reciclados pela sua escola</span>
+            </div>
+            <div class="impact-card">
+              <strong id="brlCount">+R$ 8.500</strong>
+              <span>gerados em recursos</span>
+            </div>
+            <div class="impact-card">
+              <strong id="alunosCount">+320</strong>
+              <span>alunos acessando cursos</span>
+            </div>
+          </div>
+
+          <div class="cta-row">
+            <button class="btn btn-primary btn-lg" data-nav="entrega">Começar agora</button>
+            <button class="btn btn-ghost btn-lg" data-nav="cursos">Ver cursos</button>
+          </div>
+
+          <p class="quote">
+            “Aqui, o lixo não vai para o aterro — vai para o seu futuro.”
+          </p>
+        </div>
+
+        <div class="hero-visual" aria-hidden="true">
+          <div class="orb orb-1"></div>
+          <div class="orb orb-2"></div>
+          <div class="hero-card">
+            <div class="hero-card-row"><span>♻️</span><b>Recicle</b><small>na escola</small></div>
+            <div class="hero-card-row"><span>💳</span><b>Ganhe</b><small>créditos no app</small></div>
+            <div class="hero-card-row"><span>🎓</span><b>Estude</b><small>cursos profissionais</small></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="steps">
+        <h2>Como funciona</h2>
+        <div class="steps-grid">
+          <div class="step">
+            <div class="step-num">1</div>
+            <h3>Recicle na escola</h3>
+            <p>Leve seus resíduos recicláveis ao ponto de coleta da escola.</p>
+          </div>
+          <div class="step">
+            <div class="step-num">2</div>
+            <h3>Ganhe créditos</h3>
+            <p>O peso é registrado e convertido em créditos diretamente no seu app.</p>
+          </div>
+          <div class="step">
+            <div class="step-num">3</div>
+            <h3>Troque por cursos</h3>
+            <p>Use seus créditos para desbloquear cursos profissionais de parceiros.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. ENTREGA / PONTUAÇÃO -->
+    <section class="screen" id="entrega">
+      <div class="container">
+        <header class="screen-header">
+          <h2>Entrega & Pontuação</h2>
+          <p>Apresente seu QR Code ao funcionário no ponto de coleta.</p>
+        </header>
+
+        <div class="grid-2">
+          <div class="card qr-card">
+            <h3>Seu QR Code</h3>
+            <div class="qr" id="qrBox" aria-label="QR Code do usuário">
+              <!-- QR estilizado em CSS grid -->
+            </div>
+            <p class="muted">Código: <b id="userCode">RF-7A29X</b></p>
+            <button class="btn btn-ghost" id="printQr">🖨️ Imprimir</button>
+          </div>
+
+          <div class="card">
+            <h3>Simular entrega</h3>
+            <p class="muted">Demonstração: registre o peso entregue.</p>
+            <label class="field">
+              <span>Peso (kg)</span>
+              <input type="number" id="pesoInput" min="0.1" step="0.1" value="2.5" />
+            </label>
+            <label class="field">
+              <span>Material</span>
+              <select id="materialSelect">
+                <option value="3">Papel (3 cr/kg)</option>
+                <option value="5">Plástico (5 cr/kg)</option>
+                <option value="4">Metal (4 cr/kg)</option>
+                <option value="2">Vidro (2 cr/kg)</option>
+              </select>
+            </label>
+            <button class="btn btn-primary" id="registrarBtn">Registrar entrega</button>
+
+            <div class="feedback" id="feedback" hidden>
+              <div class="feedback-row"><span>Entregue</span><b id="fbKg">—</b></div>
+              <div class="feedback-row"><span>Créditos recebidos</span><b id="fbCred">—</b></div>
+              <div class="feedback-row"><span>Saldo atual</span><b id="fbSaldo">—</b></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. RANKING -->
+    <section class="screen" id="ranking">
+      <div class="container">
+        <header class="screen-header">
+          <h2>Ranking & Gincana</h2>
+          <p>Competição saudável entre turmas e escolas.</p>
+        </header>
+
+        <div class="tabs">
+          <button class="tab active" data-tab="turmas">Por turma</button>
+          <button class="tab" data-tab="escolas">Por escola</button>
+        </div>
+
+        <div class="rank-list" id="rankTurmas">
+          <div class="rank-item gold"><span class="pos">1</span><span class="name">1º A</span><span class="kg">312 kg</span></div>
+          <div class="rank-item silver"><span class="pos">2</span><span class="name">3º B</span><span class="kg">274 kg</span></div>
+          <div class="rank-item bronze"><span class="pos">3</span><span class="name">1º C</span><span class="kg">240 kg</span></div>
+          <div class="rank-item"><span class="pos">4</span><span class="name">3º A</span><span class="kg">198 kg</span></div>
+          <div class="rank-item"><span class="pos">5</span><span class="name">2º B</span><span class="kg">155 kg</span></div>
+        </div>
+
+        <div class="rank-list" id="rankEscolas" hidden>
+          <div class="rank-item gold"><span class="pos">1</span><span class="name">E.M. Verde Saber</span><span class="kg">1000 kg</span></div>
+          <div class="rank-item silver"><span class="pos">2</span><span class="name">E.E. Pro Futuro</span><span class="kg">980 kg</span></div>
+          <div class="rank-item bronze"><span class="pos">3</span><span class="name">Col. Eco Vida</span><span class="kg">812 kg</span></div>
+        </div>
+
+        <h3 class="section-sub">Destaques</h3>
+        <div class="badges-grid">
+          <div class="medal"><span>🌱</span><b>Eco Cidadão</b><small>Primeira entrega</small></div>
+          <div class="medal"><span>🏅</span><b>Pro Verde</b><small>+50kg reciclados</small></div>
+          <div class="medal"><span>👑</span><b>Embaixador</b><small>Top 3 da escola</small></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. CURSOS -->
+    <section class="screen" id="cursos">
+      <div class="container">
+        <div class="banner">
+          <h2>Aprenda hoje. <span class="grad">Trabalhe amanhã.</span></h2>
+          <p>Cursos reais de empresas parceiras, desbloqueados com seus créditos.</p>
+        </div>
+
+        <div class="categorias">
+          <button class="chip active" data-cat="todos">Todos</button>
+          <button class="chip" data-cat="prog">Programação</button>
+          <button class="chip" data-cat="dados">Análise de Dados</button>
+          <button class="chip" data-cat="empre">Empreendedorismo</button>
+          <button class="chip" data-cat="tec">Tecnologia Básica</button>
+        </div>
+
+        <div class="cursos-grid" id="cursosGrid"></div>
+      </div>
+    </section>
+
+    <!-- 5. PERFIL -->
+    <section class="screen" id="perfil">
+      <div class="container">
+        <header class="screen-header">
+          <h2>Perfil & Carteira</h2>
+          <p>Acompanhe sua evolução e seus desbloqueios.</p>
+        </header>
+
+        <div class="grid-2">
+          <div class="card profile-card">
+            <div class="avatar">AM</div>
+            <h3>Ana Martins</h3>
+            <p class="muted">3º L • E.M. Verde Saber</p>
+            <div class="wallet">
+              <span>Saldo de créditos</span>
+              <strong id="saldoPerfil">120</strong>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Histórico de entregas</h3>
+            <ul class="history" id="historyList">
+              <li><span>Plástico • 2,0 kg</span><b>+10 cr</b></li>
+              <li><span>Papel • 3,5 kg</span><b>+10 cr</b></li>
+              <li><span>Metal • 1,2 kg</span><b>+5 cr</b></li>
+            </ul>
+          </div>
+        </div>
+
+        <h3 class="section-sub">Cursos desbloqueados</h3>
+        <div class="cursos-grid" id="meusCursos">
+          <div class="curso unlocked">
+            <div class="curso-cover">💻</div>
+            <div class="curso-body">
+              <small>Alura</small>
+              <h4>Lógica de Programação</h4>
+              <p>20h • Iniciante</p>
+              <button class="btn btn-primary btn-sm">Acessar curso</button>
+            </div>
+          </div>
+        </div>
+
+        <h3 class="section-sub">Certificados</h3>
+        <p class="muted">Em breve você poderá baixar seus certificados aqui.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>© Ambi Tech — Seu lixo paga seu futuro.</p>
+  </footer>
+
+  <!-- Toast -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- VLibras API -->
+  <div vw class="enabled">
+    <div vw-access-button class="active"></div>
+    <div vw-plugin-wrapper>
+      <div class="vw-plugin-top-wrapper"></div>
+    </div>
+  </div>
+  <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+  <script>
+    new window.VLibras.Widget('https://vlibras.gov.br/app');
+  </script>
+
+  <script src="app.js"></script>
+</body>
+</html>
